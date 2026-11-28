@@ -1,19 +1,13 @@
 """Build public.4 from the frozen public.3 archive without rewriting history."""
 from pathlib import Path
 import argparse
-import hashlib
-import io
 import json
-import zipfile
-from validate_candidate import archive_members
+from package_archive import archive_members, render_archive, sha
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "agentic-engineering-os-2026.10.09-public.3"
 NAME = "agentic-engineering-os-2026.10.17-public.4"
 SOURCE_SHA = "5fd48062e579e4f15c712e82b4abbf3592cac81566c7a1550102babca836d079"
-
-def sha(raw):
-    return hashlib.sha256(raw).hexdigest()
 
 def replace(payload, name, old, new):
     raw, before = payload[name], old.encode("utf-8")
@@ -72,15 +66,7 @@ def render():
         for row in manifest["files"]
     ]
     payload["MANIFEST.json"] = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
-    buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for name, raw in sorted(payload.items()):
-            info = zipfile.ZipInfo(name, date_time=(2026, 10, 17, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.create_system = 3
-            info.external_attr = 0o100644 << 16
-            z.writestr(info, raw, compresslevel=9)
-    archive = buffer.getvalue()
+    archive = render_archive(payload, timestamp=(2026, 10, 17, 0, 0, 0))
     archive_members(archive)
     hashes = {
         "version": manifest["version"], "based_on": SOURCE, "status": "PUBLIC_SOURCE_PREVIEW",

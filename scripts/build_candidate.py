@@ -1,10 +1,8 @@
 """Build a new deterministic candidate; never rewrite historical releases."""
 from pathlib import Path
 import argparse
-import hashlib
-import io
 import json
-import zipfile
+from package_archive import render_archive, sha
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "agentic-engineering-os-2026.10.09-public.2"
@@ -15,10 +13,6 @@ COMMANDS = """python -m venv ../aeos-env
 ../aeos-env/Scripts/python -B scripts/check_package.py .
 $demoOutput = [System.IO.Path]::GetFullPath((Join-Path $PWD.Path '../aeos-first-run'))
 ../aeos-env/Scripts/python -B scripts/demo.py --output $demoOutput"""
-
-
-def sha(raw):
-    return hashlib.sha256(raw).hexdigest()
 
 
 def render():
@@ -40,15 +34,7 @@ def render():
     manifest = {**old, "version": VERSION, "candidate_status": "UNPUBLISHED_REVIEW_CANDIDATE", "based_on": SOURCE}
     manifest["files"] = [{**row, "sha256": sha(payload[row["path"]]), "bytes": len(payload[row["path"]])} for row in old["files"]]
     payload["MANIFEST.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
-    archive = io.BytesIO()
-    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for path, raw in sorted(payload.items()):
-            info = zipfile.ZipInfo(path, date_time=(2026, 10, 12, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.create_system = 3
-            info.external_attr = 0o100644 << 16
-            z.writestr(info, raw, compresslevel=9)
-    raw_zip = archive.getvalue()
+    raw_zip = render_archive(payload, timestamp=(2026, 10, 12, 0, 0, 0))
     hashes = {"version": VERSION, "status": "UNPUBLISHED_REVIEW_CANDIDATE", "archive": NAME + ".zip", "sha256": sha(raw_zip), "bytes": len(raw_zip), "manifest_sha256": sha(payload["MANIFEST.json"]), "payload_files": len(payload) - 1}
     return payload, raw_zip, (json.dumps(hashes, indent=2) + "\n").encode()
 

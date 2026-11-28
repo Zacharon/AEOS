@@ -3,6 +3,7 @@ from pathlib import Path
 import io
 import hashlib
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -10,7 +11,8 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build_candidate import ROOT, NAME, render, build
-from validate_candidate import archive_members, extract, validate_links_and_privacy
+from package_archive import archive_members, extract
+from validate_candidate import validate_links_and_privacy
 
 
 def malicious(entries):
@@ -25,6 +27,18 @@ def malicious(entries):
 
 
 class DistributionTests(unittest.TestCase):
+    def test_public_builder_does_not_import_candidate_journey(self):
+        check = (
+            "import sys; sys.path.insert(0, sys.argv[1]); import build_public4; "
+            "assert 'validate_candidate' not in sys.modules, "
+            "'release builder imports the candidate validator'"
+        )
+        result = subprocess.run(
+            [sys.executable, "-B", "-c", check, str(ROOT / "scripts")],
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_deterministic_build_matches_committed_candidate(self):
         payload, _, _ = render()
         if sys.version_info[:3] == (3, 14, 5):
