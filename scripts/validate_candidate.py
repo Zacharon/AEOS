@@ -117,6 +117,13 @@ def run(command, cwd, records, expected=0, timeout=300):
     return p
 
 
+def run_unittest(python, directory, cwd, records):
+    return run(
+        [str(python), "-B", "-m", "unittest", "discover", "-s", directory, "-p", "test_*.py"],
+        cwd, records, timeout=600,
+    )
+
+
 def journey(extracted, records):
     doc = (extracted / "FIRST_RUN.md").read_text(encoding="utf8")
     block = first_block(doc)
@@ -170,13 +177,14 @@ def validate():
         python, receipt = journey(extracted, records)
         suites = [("scripts", 7), ("vault/00_SYSTEM/AGENTIC_LIBRARIAN/tests", 38), ("vault/09_TOOLS/agent_runner_v1/unified_handoff", 40), ("vault/09_TOOLS/agent_runner_v1/scripts/tests", 1)]
         for directory, count in suites:
-            result = run([str(python), "-B", "-m", "unittest", "discover", "-s", directory, "-p", "test_*.py"], extracted, records, timeout=600)
+            result = run_unittest(python, directory, extracted, records)
             if f"Ran {count} tests" not in result.stderr and f"Ran {count} test" not in result.stderr:
                 raise ValueError("Existing suite count changed")
             if "skipped=" in result.stderr:
                 raise ValueError("Required Windows security regression skipped")
         run([str(python), "-B", "scripts/check_package.py", "."], extracted, records)
-        regression = run([str(python), "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"], ROOT, records)
+    # Checkout tests use the validator's interpreter and do not depend on the extracted package environment.
+    regression = run_unittest(sys.executable, "tests", ROOT, records)
     return {"state": "LOCAL_VERIFIED", "archive": hashes, "environment": {"os": sys.platform, "python": sys.version.split()[0]}, "baseline_tests": 86, "new_tests_output": regression.stderr, "packaged_journey": receipt, "public_boundaries": validate_links_and_privacy(), "commands": records, "ci": "NOT_RUN_BY_LOCAL_COMMAND", "independent_H3": "NOT_RUN_BY_IMPLEMENTER", "publication": "NOT_RUN_OWNER_GATED"}
 
 
