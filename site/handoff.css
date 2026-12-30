@@ -1,0 +1,258 @@
+/* A single drawing plane. At narrow widths each tray travels with its caption. */
+/* Keep the complete sequence in view on shorter laptop screens. */
+@media screen and (min-width: 1100px) {
+  .wrap {width: min(95%, 1500px, max(1020px, 165vh - 94px))}
+}
+.manual {
+  position: relative;
+  container: manual / inline-size;
+  isolation: isolate;
+}
+.hero-copy {
+  position: absolute;
+  top: 2.05cqw;
+  left: 0;
+  z-index: 4;
+  width: fit-content;
+}
+.hero-copy h1 {
+  font-size: 5.92cqw;
+  line-height: 1.02;
+  letter-spacing: -.053em;
+  margin: 0 0 1.45cqw -.045em;
+}
+.hero-copy .lead {
+  font: 600 2.01cqw/1.14 var(--sans);
+  letter-spacing: -.04em;
+  margin: 0;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+  margin-top: 2cqw;
+}
+.actions .button {
+  font-size: 1.58cqw;
+  gap: 1.55cqw;
+  padding: .85cqw 1.55cqw;
+  min-height: max(44px, 4cqw);
+}
+.actions .button span {font: 700 1.52em/.8 var(--sans)}
+.actions .text-link {font-size: max(14px, 1.38cqw)}
+.hero-copy .caption {
+  font-size: max(12px, .95cqw);
+  margin-top: 1.1cqw;
+}
+.sample {
+  display: grid;
+  grid-template-columns: 16% 1fr;
+  padding-top: calc(100% * 740 / 1500);
+}
+.sample h2, .sequence {
+  border-block: 3px solid;
+  padding-block: 1.6cqw;
+  margin: 0;
+}
+.sample h2 {
+  font-size: 2.08cqw;
+  line-height: .98;
+  letter-spacing: -.065em;
+  text-transform: uppercase;
+}
+.sample small {
+  display: block;
+  font: 700 max(12px, .9cqw)/1.2 var(--mono);
+  letter-spacing: .01em;
+  text-transform: none;
+  margin-top: .4em;
+}
+.sequence {
+  display: grid;
+  grid-template-columns: 28% 43% 29%;
+  list-style: none;
+  padding-inline: 0;
+}
+.sequence > li {
+  padding-left: 2.35cqw;
+  border-left: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .4cqw;
+}
+.sequence > li:first-child {border-left: 2px solid}
+.step {
+  font: 900 1.42cqw/1.22 var(--display);
+  letter-spacing: -.045em;
+  margin: 0;
+}
+.step span {margin-right: .6em}
+.sequence p {
+  font: 900 2.28cqw/1.1 var(--display);
+  letter-spacing: -.061em;
+  margin: 0;
+}
+.parts {position: absolute}
+.drawing {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  color: var(--ink);
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.bench, .route {position: absolute; inset: 0 0 auto; pointer-events: none}
+.route {z-index: 2}
+.stage {
+  container-type: inline-size;
+  position: absolute;
+  aspect-ratio: 560 / 360;
+}
+.input {z-index: 3; width: calc(100% * 560 / 1500); left: 14.9%; top: 24.5cqw}
+.output {z-index: 1; width: calc(100% * 482 / 1500); left: 45.4%; top: 11.85cqw}
+.resume {width: calc(100% * 456 / 1500); left: 69.6%; top: 1.25cqw}
+.plate, .ticket {
+  position: absolute;
+  transform-origin: top left;
+  color: var(--ink);
+}
+.plate {
+  left: 11.2%;
+  top: 61%;
+  width: 34.5%;
+  height: 14%;
+  display: grid;
+  place-items: center;
+  transform: skewY(15.77deg);
+  font: 900 5.42cqw/1 var(--display);
+  letter-spacing: -.06em;
+  background: var(--sheet);
+  border: max(1px, .4cqw) solid;
+}
+/* The same basis as the upper sheet of the SVG stack, in each tray's own coordinates. */
+.ticket {
+  left: 28.4%;
+  top: 15.55%;
+  width: 53.9%;
+  padding: 2.1% 9.5% 0 3.25%;
+  transform: matrix(1, .15, -.39, 1, 0, 0);
+  font: 700 4.04cqw/1.16 var(--sans);
+  letter-spacing: -.035em;
+}
+.ticket strong {
+  display: block;
+  font: 900 3.36cqw/1.35 var(--display);
+  letter-spacing: -.035em;
+  margin-bottom: 1.15cqw;
+}
+.ticket .checklist li {
+  padding-block: .82cqw;
+  border-top: max(1px, .29cqw) solid;
+  gap: 2.1cqw;
+}
+.ticket .checklist li span {font-weight: 500}
+.mini, .sequence .separate {display: none}
+
+@container manual (min-width: 881px) and (max-width: 1230px) {
+  .hero-copy .caption {max-width: min(22cqw, 31ch)}
+}
+@container manual (min-width: 881px) and (max-width: 1060px) {
+  .hero-copy {top: 1.75cqw}
+  .actions {margin-top: 1.35cqw}
+}
+@container manual (max-width: 880px) {
+  .hero-copy {
+    position: static;
+    width: auto;
+    padding-block: clamp(20px, 5cqw, 32px);
+  }
+  .hero-copy h1 {
+    font-size: min(10.45cqw, 70px);
+    line-height: 1.04;
+    margin-bottom: .38em;
+  }
+  .hero-copy .lead {font-size: clamp(16px, 4.75cqw, 23px); line-height: 1.24; max-width: 36ch}
+  .hero-copy .lead br {display: none}
+  .actions {gap: 5cqw; margin-top: 1.15rem}
+  .actions .button {
+    padding: .7em .9em;
+    font-size: clamp(14px, 4.45cqw, 19px);
+    min-height: 44px;
+    gap: .66em;
+  }
+  .actions .text-link {font-size: clamp(14px, 4.25cqw, 18px)}
+  .hero-copy .caption {margin-top: 12px; text-wrap: balance}
+  .bench, .route, .ticket, .sequence .both {display: none}
+  .mini, .sequence .separate {display: block}
+  .sample {display: block; padding: 0}
+  .sample h2 {
+    display: flex;
+    align-items: baseline;
+    gap: .45em;
+    font-size: clamp(17px, 4.9cqw, 25px);
+    text-transform: none;
+    border-bottom: 0;
+    padding-block: 14px;
+  }
+  .sample h2 br {display: none}
+  .sample small {margin: 0 0 0 auto; letter-spacing: -.02em}
+  .sequence {
+    display: block;
+    border-top: 0;
+    padding: 0;
+  }
+  .sequence > li, .sequence > li:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 46%) 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px 5%;
+    align-items: center;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 14px 0 13px;
+  }
+  .stage {
+    grid-row: 1 / 3;
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+  .step {align-self: end; font-size: clamp(15px, 4cqw, 22px)}
+  .step span {color: var(--blue); margin-right: .36em}
+  .sequence p {align-self: start; font-size: clamp(18px, 5.25cqw, 31px)}
+  .separate span {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    font: 700 clamp(15px, 4.3cqw, 24px)/1.3 var(--sans);
+    letter-spacing: -.035em;
+  }
+  .separate span::before {color: var(--blue)}
+  .plate {
+    width: 43%;
+    left: 7%;
+    top: 59%;
+    font-size: 6.2cqw;
+  }
+}
+@container manual (min-width: 585px) and (max-width: 880px) {
+  .sequence {display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%}
+  .sequence > li, .sequence > li:first-child {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-bottom: 24px;
+    gap: 10px;
+  }
+  .stage {margin: 12px 0 8px}
+  .step {align-self: start; font-size: 17px}
+  .sequence p {font-size: 3cqw}
+  .separate span {font-size: 2.65cqw}
+}
+@container manual (max-width: 320px) {
+  .actions {gap: 10px; flex-wrap: wrap}
+  .actions .button {padding-inline: .7em; gap: .3em}
+  .actions .text-link {font-size: 13px}
+}
