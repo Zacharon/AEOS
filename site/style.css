@@ -1,6 +1,6 @@
 :root {
-  --paper: #fcf7eb;
-  --sheet: #fffaf0;
+  --paper: #e9edf0;
+  --sheet: #fff;
   --ink: #10100f;
   --muted: #484639;
   --blue: #103ce7;
@@ -165,6 +165,7 @@ h3 {font-size: 1.25rem; line-height: 1.17; letter-spacing: -.035em; margin-botto
   margin: 36px 0;
 }
 .flow > li {border-top: 1px solid var(--paper); padding-top: 20px}
+.flow .drawing {width: min(100%, 250px); margin: 4px 0 18px; color: #000}
 .flow h3 {margin-top: 16px}
 .flow p, .band-note {font-size: 16px}
 .band-note {padding-top: 25px; border-top: 1px solid; margin-bottom: 0}
@@ -217,6 +218,7 @@ footer p:last-child {max-width: 75ch}
   .masthead a[href="#system"] {display: none}
   .flow {display: block}
   .flow > li {margin-block: 24px}
+  .flow .drawing {width: 150px; margin-bottom: 12px}
 }
 @media (prefers-reduced-motion: reduce) {
   html {scroll-behavior: auto}

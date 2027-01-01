@@ -87,7 +87,6 @@
   letter-spacing: -.045em;
   margin: 0;
 }
-.step span {margin-right: .6em}
 .sequence p {
   font: 900 2.28cqw/1.1 var(--display);
   letter-spacing: -.061em;
@@ -220,7 +219,6 @@
     width: 100%;
   }
   .step {align-self: end; font-size: clamp(15px, 4cqw, 22px)}
-  .step span {color: var(--blue); margin-right: .36em}
   .sequence p {align-self: start; font-size: clamp(18px, 5.25cqw, 31px)}
   .separate span {
     display: flex;
@@ -231,10 +229,11 @@
   }
   .separate span::before {color: var(--blue)}
   .plate {
-    width: 43%;
-    left: 7%;
-    top: 59%;
-    font-size: 6.2cqw;
+    width: 50%;
+    left: 4%;
+    top: 57.5%;
+    height: 17%;
+    font-size: 8cqw;
   }
 }
 @container manual (min-width: 585px) and (max-width: 880px) {
